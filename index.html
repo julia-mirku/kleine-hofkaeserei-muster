@@ -803,6 +803,10 @@ html .kswitch.kfloat.ruht:not(#zz){visibility:hidden;transition:opacity .25s,vis
 .guests button{transition:background-color .2s,box-shadow .2s,border-color .2s,transform .16s var(--ease)}
 #calckick{transition:opacity .25s,visibility 0s}#calckick[style*="hidden"]{opacity:0;transition:opacity .25s,visibility 0s .25s}
 }
+/* Hell: Übergang erster Block -> Handarbeit */
+html.kh .hseam{display:none}
+html.kh .hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:24%;pointer-events:none;z-index:1;background:linear-gradient(180deg,rgba(251,245,232,0) 0,rgba(251,245,232,.1) 16%,rgba(251,245,232,.32) 36%,rgba(251,245,232,.64) 58%,rgba(251,245,232,.9) 78%,#FBF5E8 94%)}
+html.kh #preise:before{content:"";position:absolute;left:0;right:0;top:0;height:min(100%,300px);pointer-events:none;z-index:0;background:linear-gradient(180deg,#FBF5E8 0,rgba(251,245,232,.92) 18%,rgba(251,245,232,.62) 45%,rgba(251,245,232,.24) 75%,rgba(251,245,232,0) 100%)}
 </style></head>
 <body>
 
@@ -817,7 +821,7 @@ html .kswitch.kfloat.ruht:not(#zz){visibility:hidden;transition:opacity .25s,vis
 <main id="top">
 
 <section class="hero" id="hero">
-  <div class="ph"><picture class="ph-dunkel"><source media="(max-aspect-ratio:3/4)" srcset="img/keller_anschnitt_hero_m.webp"><img src="img/keller_anschnitt_hero_l.webp" alt="Käsekeller mit einem angeschnittenen Laib"></picture><picture class="ph-hell"><source media="(max-aspect-ratio:3/4)" srcset="img/keller_beige_hero2_m.webp"><img src="img/keller_beige_hero2_l.webp" alt="Heller Käsekeller mit einem angeschnittenen Laib"></picture></div>
+  <div class="ph"><picture class="ph-dunkel"><source media="(max-aspect-ratio:3/4)" srcset="img/keller_anschnitt_hero_m.webp"><img src="img/keller_anschnitt_hero_l.webp" alt="Käsekeller mit einem angeschnittenen Laib"></picture><picture class="ph-hell"><source media="(max-aspect-ratio:3/4)" srcset="img/keller_beige_hero3_m.webp"><img src="img/keller_beige_hero3_l.webp" alt="Heller Käsekeller mit einem angeschnittenen Laib"></picture></div>
   <div class="krinde krinde-l" aria-hidden="true"></div><div class="krinde krinde-r" aria-hidden="true"></div>
   
   <div class="shade"></div>
