@@ -790,8 +790,12 @@ html .kswitch.kfloat.ruht:not(#zz){visibility:hidden;transition:opacity .25s,vis
 /* Rechner: Karte bleibt gleich hoch */
 #gtxt{min-height:var(--gth,0)}
 .pot .potimg,#kpic{isolation:isolate}
-/* Teller: Nachbarkäse am Rand sah wie abgebissen aus */
-#pimgF{transform:scale(1.05)}
+/* Neue Bildausschnitte 22.12.: Ton steckt schon im Bild */
+#pimgR{filter:none!important}
+#kpic img{object-position:50% 50%}
+#kpic img[src*=chilli2_k]{object-position:92% 50%}
+/* Spieße ganz im Teller, nichts ragt über den Rand */
+.fork{height:40%!important}
 /* Antwort auf den Finger */
 .harp:active{box-shadow:0 0 0 10px rgba(242,199,102,.3),0 10px 24px rgba(0,0,0,.45)}
 .stop:active{transform:scale(1.18);box-shadow:0 0 0 6px rgba(242,199,102,.18)}
@@ -852,8 +856,8 @@ html.kh #preise:before{content:"";position:absolute;left:0;right:0;top:0;height:
   <div class="wrap pgrid">
     <div class="ptxt rv"><span class="kick">Handarbeit</span><h2 data-nonb>Jede Sorte geht durch unsere Hände</h2><p>Wir machen den Käse selbst und richten ihn in der Theke liebevoll an. Schauen und Probieren gehört dazu.</p></div>
     <div class="medals">
-      <div class="medal rv" data-swing><div class="disc foto" role="img" aria-label="Käselaib mit einer Decke aus bunten Kräutern" style="background-image:url(img/rund_kraeuter.webp)"></div><h3>Vom Laib</h3><p>Schnittkäse mit Kräutern</p></div>
-      <div class="medal rv" data-swing><div class="disc foto" role="img" aria-label="Eingelegter Käse mit Oliven und getrockneten Tomaten" style="background-image:url(img/rund_nackerter.webp)"></div><h3>Unser „Nackerter“</h3><p>Eingelegt, mediterran oder mit Kürbis</p></div>
+      <div class="medal rv" data-swing><div class="disc foto" role="img" aria-label="Käselaib mit einer Decke aus bunten Kräutern" style="background-image:url(img/rund_kraeuter2.webp)"></div><h3>Vom Laib</h3><p>Schnittkäse mit Kräutern</p></div>
+      <div class="medal rv" data-swing><div class="disc foto" role="img" aria-label="Eingelegter Käse mit Oliven und getrockneten Tomaten" style="background-image:url(img/rund_nackerter2.webp)"></div><h3>Unser „Nackerter“</h3><p>Eingelegt, mediterran oder mit Kürbis</p></div>
     </div>
   </div>
 </section>
@@ -888,7 +892,7 @@ html.kh #preise:before{content:"";position:absolute;left:0;right:0;top:0;height:
 
 <section class="brotzeit sec" id="brotzeit">
   <div class="wrap fgrid">
-    <div class="pot rv" id="pot"><div class="potimg"><img id="pimgF" class="on" src="img/teller_rund.webp" alt="Teller mit Käsestücken, Walnüssen und Cranberrys"><img id="pimgR" src="img/rosmarin_rund.webp" alt="Runder Käse mit Gewürzen und Rosmarin"></div></div>
+    <div class="pot rv" id="pot"><div class="potimg"><img id="pimgF" class="on" src="img/teller2_rund.webp" alt="Käsekugeln und Käsesterne mit Gewürzen auf einem dunklen Teller"><img id="pimgR" src="img/rosmarin2_rund.webp" alt="Runder Käse mit Gewürzen und Rosmarin"></div></div>
     <div class="calc rv">
       <span class="kick" id="calckick">Für die Brotzeit mit Gästen</span>
       <h2>Wie viel Käse für Ihre Runde?</h2>
@@ -911,7 +915,7 @@ html.kh #preise:before{content:"";position:absolute;left:0;right:0;top:0;height:
 
 <section class="familie sec fade-top" id="familie">
   <div class="wrap famgrid">
-    <div class="famcol"><div class="famimg"><img src="img/laden.webp" alt="Hofladen mit Käsetheke, Holzboden und dem Logo an der Wand"></div><div class="famimg"><img src="img/eingelegt.webp" alt="Eingelegter Käse mit Oliven und Tomaten in der Theke"></div></div>
+    <div class="famcol"><div class="famimg"><img src="img/laden2.webp" alt="Hofladen mit Käsetheke, Holzboden und dem Logo an der Wand"></div><div class="famimg"><img src="img/eingelegt2.webp" alt="Eingelegter Käse mit Oliven und Tomaten in der Theke"></div></div>
     <div class="rv">
       <span class="kick">Familie Gaßner</span>
       <h2>Vom Hof direkt in die&nbsp;Tasche</h2>
@@ -1098,11 +1102,11 @@ QA('.rv').forEach(e=>io.observe(e));
 
 /* --- Käse-Regler --- */
 const K=[
- {n:'Kräuter-Frischkäse',s:'Als Herz oder im Becher',t:'Cremig und mild, außen mit frischen Kräutern. Passt gut aufs Brot.',tag:'mild',img:'kraeuter'},
- {n:'Cranberry-Käse',s:'Mit Cranberrys und roten Zwiebeln',t:'Fruchtig und leicht süß, ein Hingucker auf jeder Käseplatte',tag:'fruchtig',img:'cranberry'},
- {n:'Bärlauchkäse',s:'In Scheiben geschnitten',t:'Feiner Bärlauch im hellen Teig. Schmeckt auf dem Brot und in der Pfanne.',tag:'Kräuter',img:'baerlauch'},
- {n:'Pfefferkäse',s:'Rund und rundherum gewürzt',t:'Kleine runde Käse mit grobem Pfeffer, dazu Sorten mit Kernen und Paprika',tag:'würzig',img:'pfeffer'},
- {n:'Chili-Käse',s:'Mit roten Flocken',t:'Cremig im ersten Moment, dann kommt langsam die Schärfe.',tag:'scharf',img:'chilli'}
+ {n:'Kräuter-Frischkäse',s:'Als Herz oder im Becher',t:'Cremig und mild, außen mit frischen Kräutern. Passt gut aufs Brot.',tag:'mild',img:'kraeuter2'},
+ {n:'Cranberry-Käse',s:'Mit Cranberrys und roten Zwiebeln',t:'Fruchtig und leicht süß, ein Hingucker auf jeder Käseplatte',tag:'fruchtig',img:'cranberry2'},
+ {n:'Bärlauchkäse',s:'In Scheiben geschnitten',t:'Feiner Bärlauch im hellen Teig. Schmeckt auf dem Brot und in der Pfanne.',tag:'Kräuter',img:'baerlauch2'},
+ {n:'Pfefferkäse',s:'Rund und rundherum gewürzt',t:'Kleine runde Käse mit grobem Pfeffer, dazu Sorten mit Kernen und Paprika',tag:'würzig',img:'pfeffer2'},
+ {n:'Chili-Käse',s:'Mit roten Flocken',t:'Cremig im ersten Moment, dann kommt langsam die Schärfe.',tag:'scharf',img:'chilli2'}
 ];
 const weich=(els,ab,ms,y)=>{ if(matchMedia('(prefers-reduced-motion:reduce)').matches) return; els.forEach(x=>{ if(!x||!x.animate) return; if(x.__w) x.__w.cancel(); x.__w=x.animate([{opacity:ab,transform:y?'translateY('+y+'px)':'none'},{opacity:1,transform:'none'}],{duration:ms,easing:y?'cubic-bezier(.22,.8,.24,1)':'ease-out'}); }); };
 const kpic=Q('#kpic'), stops=Q('#stops'), harp=Q('#harp'), track=Q('#track'); let cur=-1, herbI=0;
