@@ -1017,12 +1017,12 @@ const fmt=m=>Math.floor(m/60)+(m%60?':'+String(m%60).padStart(2,'0'):''), fmt2=m
 const zh=()=>{const p=new Intl.DateTimeFormat('de-DE',{timeZone:'Europe/Berlin',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
   const wd={'So':0,'Mo':1,'Di':2,'Mi':3,'Do':4,'Fr':5,'Sa':6}; const g=t=>p.find(x=>x.type===t).value;
   return {d:wd[g('weekday').replace('.','').slice(0,2)], m:(+g('hour')%24)*60+(+g('minute'))};};
-/* Feiertage Bayern: geschlossen, 24.12. und 31.12.: Zeiten der Firma unbekannt, darum nie offen */
+/* Feiertage Bayern: geschlossen, 24.12. und 31.12.: übliche Zeiten */
 const tag=i=>{const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).split('-').map(Number); return new Date(Date.UTC(p[0],p[1]-1,p[2]+i));};
 const feier=t=>{const y=t.getUTCFullYear(),a=y%19,b=Math.floor(y/100),c=y%100,h=(19*a+b-Math.floor(b/4)-Math.floor((b-Math.floor((b+8)/25)+1)/3)+15)%30,l=(32+2*(b%4)+2*Math.floor(c/4)-h-c%4)%7,q=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*q+114)/31),da=(h+l-7*q+114)%31+1;
   const o=Math.round((t-Date.UTC(y,mo-1,da))/864e5), k=(t.getUTCMonth()+1)+'-'+t.getUTCDate();
   return ['1-1','1-6','5-1','8-15','10-3','11-1','12-25','12-26'].includes(k)||[-2,1,39,50,60].includes(o);};
-const anf=t=>{const k=(t.getUTCMonth()+1)+'-'+t.getUTCDate(); return HOURS[t.getUTCDay()].length?(k==='12-24'?'Heiligabend':k==='12-31'?'Silvester':''):'';};
+const anf=t=>{const k=(t.getUTCMonth()+1)+'-'+t.getUTCDate(); return '';};
 /* Sonderzeiten laut Google, nur 22. und 23.12.2026 */
 const SONDER={'2026-12-22':[[540,720],[840,990]],'2026-12-23':[[540,720],[840,990]]};
 const zeiten=i=>{const t=tag(i), so=SONDER[t.toISOString().slice(0,10)]; if(so) return so; if(feier(t)||anf(t)) return []; const s=HOURS[t.getUTCDay()]; return s;};
